@@ -25,10 +25,12 @@ jobs:
       - name: Check Android SDK
         run: |
           echo "Android SDK: $ANDROID_HOME"
-          sdkmanager --version
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -f "$ANDROID_HOME/platforms/android-34/android.jar" ] || [ ! -x "$ANDROID_HOME/build-tools/34.0.0/apksigner" ]; then
-            sdkmanager "platforms;android-34" "build-tools;34.0.0"
+            "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
           fi
+          test -f "$ANDROID_HOME/platforms/android-34/android.jar"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/apksigner"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
